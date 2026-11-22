@@ -7,7 +7,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="stylesheet" href="style.css">
 <style>
-  /* 히어로 */
   .mon-hero{position:relative;min-height:52vh;display:flex;align-items:flex-end;color:#fff;padding:56px 0 64px;background-size:cover;background-position:center 42%;}
   .mon-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,22,16,.25),rgba(12,22,16,.78));}
   .mon-hero .hero-inner{width:100%;}
@@ -24,7 +23,6 @@
   .season-note .sn-text{word-break:keep-all;font-size:.86rem;color:rgba(255,255,255,.85);line-height:1.5;}
   .season-note .sn-text strong{color:#9be3c0;}
 
-  /* 현재 값 카드 */
   .al-wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
   .al-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:-44px;position:relative;z-index:2;}
   .al-card{border:1px solid var(--line);border-radius:16px;padding:22px 22px 24px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.07);display:flex;align-items:center;gap:16px;transition:box-shadow .15s ease, transform .15s ease;}
@@ -38,7 +36,6 @@
   .al-value{font-size:1.9rem;font-weight:800;color:var(--ink);line-height:1.1;}
   .al-unit{font-size:.95rem;color:var(--ink-dim);font-weight:600;margin-left:3px;}
 
-  /* 그래프 */
   .mon-chart-section{padding-top:56px;}
   .tsw-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 12px;box-shadow:0 8px 24px rgba(0,0,0,.04);}
   .tsw-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-bottom:14px;}
@@ -58,7 +55,6 @@
   .tsw-modal .tsw-head{padding-right:36px;}
 
 
-  /* 현장 사진 (소개 페이지의 photo-accent 카드 스타일) */
   .mon-gallery{padding:24px 0 80px;}
   .mon-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:48px;max-width:920px;margin:0 auto;align-items:start;}
   .mon-frame{margin:0;background:#fff;padding:8px 8px 10px;border-radius:8px;box-shadow:0 18px 34px rgba(0,0,0,.20);transition:transform .25s ease, box-shadow .25s ease;}
@@ -155,7 +151,6 @@
       <h2 data-en="Water Level Over the Last 2 Weeks">최근 2주 수위 변화</h2>
       <p data-en="Each point is the last reading of the day.">하루 중 마지막으로 측정된 값을 날짜별로 보여줍니다.</p>
     </div>
-  <!-- ===== ThingSpeak 수위 그래프 위젯 시작 ===== -->
 <div class="tsw-card">
   <div class="tsw-head">
     <div class="tsw-title" id="tsw-title">불러오는 중…</div>
@@ -180,13 +175,10 @@
 </div>
 
 <script>
-/* 센서 오류 보정: 날짜(한국시간) → 대신 보여줄 수위(mm) */
 window.AMPHI_FIXES = {
-  "2026-10-11": 0   // 원래 0인데 50으로 잘못 찍힘
+  "2026-10-11": 0
 };
-/* 이 날짜(포함)부터는 수위를 계속 0으로 표시 */
 window.AMPHI_ZERO_FROM = "2026-10-12";
-/* 날짜 → 보정된 수위 (보정 없으면 undefined) */
 window.amphiFix = function(day){
   if (window.AMPHI_ZERO_FROM && day >= window.AMPHI_ZERO_FROM) return 0;
   var f = window.AMPHI_FIXES || {};
@@ -195,26 +187,24 @@ window.amphiFix = function(day){
 </script>
 <script>
 (function(){
-/* ========= 여기만 바꾸면 됨 (내가 원하는대로) ========= */
 var CONFIG = {
-  channelId:   "3441553",  // ← ThingSpeak 채널 ID (필수)
-  readApiKey:  "",                    // 공개 채널이면 비워두기 / 비공개면 Read API Key
-  field:       1,                     // 1=수위, 2=기온, 3=습도
-  days:        14,                    // 며칠치 (14 = 2주)
+  channelId:   "3441553",
+  readApiKey:  "",
+  field:       1,
+  days:        14,
 
-  chartType:   "line",               // "line" 또는 "bar"
+  chartType:   "line",
   title:       "대치저수지 수위 (일별 최근값)",
   yLabel:      "수위 (mm)",
-  yMin:        0,                     // y축 최솟값
-  yMax:        250,                   // y축 최댓값
-  lineColor:   "#2f9e6f",            // 선/막대 색
-  fillColor:   "rgba(47,158,111,0.12)", // line 아래 채움색
-  showValues:  true,                 // 각 점 위 숫자 표시
-  refreshMinutes: 0,                 // 자동 새로고침(분). 0이면 끔
-  allStart:    "2026-09-12",         // '전체 추세 보기' 시작일
-  fixes:       window.AMPHI_FIXES     // 센서 오류 보정값 (아래 공용 설정)
+  yMin:        0,
+  yMax:        250,
+  lineColor:   "#2f9e6f",
+  fillColor:   "rgba(47,158,111,0.12)",
+  showValues:  true,
+  refreshMinutes: 0,
+  allStart:    "2026-09-12",
+  fixes:       window.AMPHI_FIXES
 };
-/* ================================================== */
 
 var WD=["일","월","화","수","목","금","토"];
 function $(id){return document.getElementById(id);}
@@ -234,7 +224,7 @@ function loadData(start){
   if(start)u.searchParams.set("start",start+" 00:00:00");
   else u.searchParams.set("days",CONFIG.days+1);
   u.searchParams.set("results",8000);
-  u.searchParams.set("timezone","Asia/Seoul");   // created_at을 한국시간 기준으로
+  u.searchParams.set("timezone","Asia/Seoul");
   if(CONFIG.readApiKey)u.searchParams.set("api_key",CONFIG.readApiKey);
   return fetch(u).then(function(r){if(!r.ok)throw new Error("응답 "+r.status);return r.json();})
     .then(function(data){
@@ -245,12 +235,12 @@ function loadData(start){
       feeds.forEach(function(f){
         var v=f[key];
         if(v===null||v===undefined||v==="")return;
-        var date=f.created_at.slice(0,10);        // YYYY-MM-DD (KST)
+        var date=f.created_at.slice(0,10);
         var fix=CONFIG.field===1?window.amphiFix(date):undefined;
-        byDate[date]={date:date,time:f.created_at.slice(11,16),value:fix!==undefined?fix:parseFloat(v)}; // 그 날 마지막값
+        byDate[date]={date:date,time:f.created_at.slice(11,16),value:fix!==undefined?fix:parseFloat(v)};
       });
-      if(CONFIG.field===1&&window.AMPHI_ZERO_FROM){   // 0 고정 기간은 데이터 없는 날도 0으로 채움
-        var today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10); // KST 오늘
+      if(CONFIG.field===1&&window.AMPHI_ZERO_FROM){
+        var today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
         var d=new Date(window.AMPHI_ZERO_FROM+"T00:00:00Z");
         for(var ds=d.toISOString().slice(0,10);ds<=today;d.setUTCDate(d.getUTCDate()+1),ds=d.toISOString().slice(0,10)){
           if(!byDate[ds])byDate[ds]={date:ds,time:"",value:0};
@@ -264,7 +254,7 @@ function loadData(start){
 
 var valueLabels={id:"tswVals",afterDatasetsDraw:function(chart){
   if(!CONFIG.showValues)return;
-  if(chart.data.labels.length>16&&chart.width<640)return; // 좁은 화면에서 점이 많으면 숫자 생략
+  if(chart.data.labels.length>16&&chart.width<640)return;
   var ctx=chart.ctx,meta=chart.getDatasetMeta(0);
   ctx.save();ctx.font="600 11px sans-serif";ctx.fillStyle="#111827";ctx.textAlign="center";
   meta.data.forEach(function(pt,i){var val=chart.data.datasets[0].data[i];
@@ -325,7 +315,6 @@ ensureChart(function(){
 });
 })();
 </script>
-<!-- ===== 위젯 끝 ===== -->
   </div>
 </section>
 
@@ -376,10 +365,9 @@ function setLang(lang){
    
   const CH  = "3441553";
    const KEY = "";
-  // ▲▲▲
 
   async function loadAmphi() {
-    if (CH === "여기_채널ID") return; // 아직 미설정
+    if (CH === "여기_채널ID") return;
     const url = `https://api.thingspeak.com/channels/${CH}/feeds.json?results=1&timezone=Asia/Seoul`
               + (KEY ? `&api_key=${KEY}` : "");
     try {
@@ -388,8 +376,7 @@ function setLang(lang){
       const f = data.feeds && data.feeds[0];
       if (!f) { document.getElementById("al-time").textContent = "아직 데이터가 없어요."; return; }
 
-      // field1=수위(mm), field2=기온, field3=습도
-      const day = (f.created_at || "").slice(0, 10);   // YYYY-MM-DD (KST)
+      const day = (f.created_at || "").slice(0, 10);
       const fix = window.amphiFix(day);
       const lvl = (fix !== undefined) ? String(fix) : f.field1;
       document.getElementById("al-level").textContent =
@@ -409,7 +396,7 @@ function setLang(lang){
   }
 
   loadAmphi();
-  setInterval(loadAmphi, 60000); // 1분마다 새로고침
+  setInterval(loadAmphi, 60000);
 </script>
 
 <script data-goatcounter="https://jiin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

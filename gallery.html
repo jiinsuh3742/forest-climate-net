@@ -7,18 +7,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="stylesheet" href="style.css">
 <style>
-/* ── 제목 ── */
 .gal-head{text-align:center;margin-bottom:48px;}
 .gal-head h2{margin:0 0 6px;}
 .gal-head .sub{color:var(--ink-dim);font-size:.95rem;letter-spacing:.04em;}
 
-/* ── 월별 블록 ── */
 .gal-month{padding:40px 0;border-top:1px solid var(--line);}
 .gal-month:first-child{border-top:0;padding-top:0;}
 .gal-date{font-size:1.4rem;font-weight:800;color:var(--accent-dark);margin:0 0 18px;letter-spacing:.02em;}
 .gal-text{color:var(--ink);line-height:1.8;word-break:keep-all;margin:-8px 0 22px;max-width:70ch;}
 
-/* ── 사진 그리드: PC 4열 / 모바일 2열, 세로형(3:4) ── */
 .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
 @media (max-width:720px){.gal-grid{grid-template-columns:repeat(2,1fr);}}
 .gal-item{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:zoom-in;background:var(--bg-soft);border:0;padding:0;font:inherit;}
@@ -34,12 +31,10 @@
 .gal-item.hidden{display:none;}
 .gal-empty{color:var(--ink-dim);font-size:.95rem;}
 
-/* ── 더보기 ── */
 .gal-more{display:block;margin:22px auto 0;padding:10px 30px;border:1px solid var(--line);background:#fff;
   border-radius:999px;cursor:pointer;font:inherit;color:var(--ink);}
 .gal-more:hover{border-color:var(--accent);color:var(--accent);}
 
-/* ── 라이트박스 ── */
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:1000;flex-direction:column;}
 .lb.open{display:flex;}
 .lb img{max-width:92vw;max-height:80vh;object-fit:contain;}
@@ -118,10 +113,6 @@ body.lb-lock{overflow:hidden;}
 </footer>
 
 <script>
-/* ===== 갤러리 내용: 여기만 고치면 됩니다 =====
-   - 새 달은 맨 위에 추가하세요 (최신순).
-   - 사진 파일은 gallery/ 폴더에 올리고 src에 경로를 적으세요. 예) "gallery/2026-10/01.jpg"
-   - name: 마우스를 올리면 보이는 이름 / nameEn: 영어 이름 */
 const GALLERY = [
   {
     date: "2026.10",
@@ -149,8 +140,7 @@ const GALLERY = [
     ]
   },
 ];
-const PAGE = 8; // 한 번에 보여줄 사진 수 (넘으면 '더보기')
-/* ============================================ */
+const PAGE = 8;
 
 const lb = document.getElementById('lb');
 let lbList = [], lbIdx = 0, lbReturn = null;
@@ -232,7 +222,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') stepLB(-1);
   if (e.key === 'ArrowRight') stepLB(1);
 });
-let tx = null; // 모바일 스와이프
+let tx = null;
 lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
 lb.addEventListener('touchend', e => {
   if (tx === null || lbList.length < 2) return;
